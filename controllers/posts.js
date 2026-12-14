@@ -73,4 +73,21 @@ module.exports = {
       res.redirect("/profile");
     }
   },
+  createComment: async (req, res) => {
+    try {
+      // Find post by id
+       await Comment.create({
+        title: req.body.text,
+        //need to change title and .text to match the schema 
+        post: req.params.id,
+        user: req.user.id,
+      });
+      // "Create a new comment with the words from the form, the post's id from the URL, and who's logged in."
+      console.log("new comment added");
+       res.redirect(`/post/${req.params.id}`);
+    } catch (err) {
+      console.log(err)
+      res.redirect(`/post/${req.params.id}`);
+    }
+  }
 };
