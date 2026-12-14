@@ -1,5 +1,6 @@
 const cloudinary = require("../middleware/cloudinary");
 const Post = require("../models/Post");
+const comment = require("../models/Comment")
 
 module.exports = {
   getProfile: async (req, res) => {
@@ -76,8 +77,8 @@ module.exports = {
   createComment: async (req, res) => {
     try {
       // Find post by id
-       await Comment.create({
-        title: req.body.text,
+       await comment.create({
+        comment: req.body.comment,
         //need to change title and .text to match the schema 
         post: req.params.id,
         user: req.user.id,
